@@ -1,0 +1,80 @@
+---
+search_available_grants:
+  description: Conduct comprehensive online searches to identify available grants
+    matching the specified criteria. Search for {grant_type} grants in {field_of_interest}
+    with funding amounts in the range of {funding_amount_range}. Focus on finding
+    grants from government agencies, foundations, corporations, and other funding
+    organizations. Gather detailed information including grant names, funding organizations,
+    award amounts, application deadlines, eligibility requirements, and application
+    procedures.
+  expected_output: 'A comprehensive list of available grants with detailed information
+    including: grant name, funding organization, award amount/range, application deadline,
+    brief description, eligibility criteria, application requirements, and website/contact
+    information for each grant opportunity.'
+  agent: grant_research_specialist
+generate_comprehensive_grants_report:
+  description: Analyze the grant search results and create a detailed, professional
+    grants report. Organize the information by priority and relevance, categorize
+    grants by type and funding amount, provide analysis of application competitiveness,
+    highlight key deadlines, and include strategic recommendations for grant application
+    approach. Structure the report with executive summary, detailed grant listings,
+    comparative analysis, and actionable next steps.
+  expected_output: 'A comprehensive grants report in markdown format that includes:
+    Executive Summary, Categorized Grant Listings (by type, amount, deadline), Detailed
+    Grant Profiles with eligibility and requirements, Competitive Analysis and Application
+    Strategy, Priority Recommendations, Timeline for Applications, and Contact Information.
+    The report should be well-formatted, professional, and actionable.'
+  agent: grant_report_analyst
+  context:
+  - search_available_grants
+generate_grant_cover_letters:
+  description: Using the comprehensive grants report as reference, create professional
+    cover letters for the top priority grant opportunities identified in the report.
+    For each high-priority grant, craft a tailored cover letter that demonstrates
+    understanding of the funder's priorities, clearly articulates how the proposed
+    project aligns with grant objectives, highlights organizational qualifications
+    and track record, and makes a compelling case for funding. Include specific references
+    to grant requirements and deadlines from the report.
+  expected_output: A collection of professional, tailored cover letters in markdown
+    format, one for each high-priority grant opportunity identified in the report.
+    Each cover letter should be 1-2 pages, include proper formatting with recipient
+    information, compelling opening, clear project description, alignment with funder
+    priorities, organizational qualifications, budget overview, and strong closing
+    with next steps. Include a summary document listing which cover letter corresponds
+    to which grant opportunity.
+  agent: grant_cover_letter_specialist
+  context:
+  - generate_comprehensive_grants_report
+convert_cover_letters_to_pdf_and_upload:
+  description: use txt2pdf tool; Take the generated grant cover letters text output
+    and convert them to professional PDF format, then upload to Google Drive. Format
+    each cover letter with proper headers, professional layout, and clean typography
+    suitable for grant applications. Create individual PDF files for each grant opportunity.
+    Upload each PDF to Google Drive with descriptive filenames (e.g., "Grant_Cover_Letter_[Grant_Name]_[Date].pdf")
+    and organize them in a dedicated grants folder. Provide shareable links for each
+    uploaded PDF document.
+  expected_output: 'A collection of professional PDF cover letters uploaded to Google
+    Drive with shareable links. Provide a comprehensive summary including: 1) List
+    of all PDF documents created, 2) Google Drive shareable links for each PDF, 3)
+    File locations and folder organization, 4) Document naming conventions used, 5)
+    Instructions for downloading or sharing the PDFs. Each PDF should be properly
+    formatted and ready for grant application submission.'
+  agent: grant_pdf_generator
+  context:
+  - generate_grant_cover_letters
+upload_grants_report_to_google_drive:
+  description: After the cover letter PDFs have been uploaded, also upload the comprehensive
+    grants report to Google Drive to create a complete grant application package.
+    Format the report professionally and save it to the same grants folder as the
+    cover letter PDFs. This creates a centralized location for all grant research
+    and application materials.
+  expected_output: 'The comprehensive grants report uploaded to Google Drive with
+    a shareable link, saved in the same folder as the cover letter PDFs. Provide a
+    complete summary of all uploaded documents including: 1) Main grants report with
+    shareable link, 2) All cover letter PDFs with links, 3) Organized folder structure,
+    4) Master document list for the entire grant application package. All documents
+    should be easily accessible and ready for sharing with stakeholders or grant application
+    submissions.'
+  agent: google_drive_document_manager
+  context:
+  - convert_cover_letters_to_pdf_and_upload
